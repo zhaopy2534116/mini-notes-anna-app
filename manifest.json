@@ -1,0 +1,69 @@
+{
+  "schema": 2,
+  "permissions": [
+    "tools.invoke"
+  ],
+  "required_executas": [
+    {
+      "tool_id": "notes-summarizer"
+    }
+  ],
+  "tags": [
+    "mini-notes"
+  ],
+  "ui": {
+    "bundle": {
+      "format": "static-spa",
+      "entry": "index.html",
+      "external_origins": []
+    },
+    "views": [
+      {
+        "name": "main",
+        "title": "Mini Notes",
+        "default": true,
+        "default_size": {
+          "w": 720,
+          "h": 640
+        },
+        "min_size": {
+          "w": 360,
+          "h": 360
+        }
+      }
+    ],
+    "host_api": {
+      "tools": [
+        "notes-summarizer"
+      ],
+      "window": [
+        "ready",
+        "set_title"
+      ]
+    },
+    "csp_overrides": {},
+    "state_merge": "last_writer_wins"
+  },
+  "dev": {
+    "fixtures": [],
+    "seed_storage": {},
+    "user_id": 1,
+    "app": {
+      "name": "mini-notes",
+      "display_name": "Mini Notes",
+      "description": "A local Anna Mini Notes App with rule-based summarization."
+    },
+    "executas": [
+      {
+        "name": "notes-summarizer",
+        "description": "Rule-based summarizer for Mini Notes App",
+        "command": "python",
+        "args": [
+          "executas/notes_summarizer/main.py"
+        ],
+        "transport": "stdio",
+        "protocol": "json-rpc-2.0"
+      }
+    ]
+  }
+}

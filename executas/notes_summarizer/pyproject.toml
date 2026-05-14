@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notes-summarizer"
+version = "0.1.0"
+description = "Rule-based summarizer for Mini Notes App"
+requires-python = ">=3.10"
+
+[project.scripts]
+"notes-summarizer" = "notes_summarizer.main:main"
+
+[tool.setuptools.packages.find]
+where = [".."]
+include = ["notes_summarizer"]

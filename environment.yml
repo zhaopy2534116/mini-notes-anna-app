@@ -1,0 +1,8 @@
+name: mini-notes-anna-app
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - nodejs=24.13
+  - pytest
+  - pip
